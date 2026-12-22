@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Task } from "./types";
+import "./App.css";
 
 const initialTasks: Task[] = [
   //Task[] is array of tasks
@@ -30,7 +31,7 @@ function App() {
   return (
     <main className="page">
       <h1>Task Tracker</h1>
-      <p>Total tugas: {daftarTugas.length}</p>
+      <p>Total tasks: {daftarTugas.length}</p>
       <form className="form" onSubmit={handleAdd}>
         <input
           className="input"
