@@ -38,6 +38,9 @@ h1 {
   border: 1px solid #e5e5e0;
   border-radius: 8px;
   padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .item.done span {
@@ -70,4 +73,19 @@ h1 {
 
 .btn:hover {
   background: #444;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.danger {
+  border: 1px solid #e5b4b4;
+  background: #fff;
+  color: #b3261e;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
 }

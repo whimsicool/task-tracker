@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { Task } from "./types";
+import { TaskItem } from "./components/TaskItem";
+
 import "./App.css";
 
 const initialTasks: Task[] = [
@@ -28,6 +30,16 @@ function App() {
     setInput("");
   }
 
+  function handleToggle(id: number) {
+    setDaftarTugas(
+      daftarTugas.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+    );
+  }
+
+  function handleDelete(id: number) {
+    setDaftarTugas(daftarTugas.filter((t) => t.id !== id));
+  }
+
   return (
     <main className="page">
       <h1>Task Tracker</h1>
@@ -46,9 +58,12 @@ function App() {
 
       <ul className="list">
         {daftarTugas.map((task) => (
-          <li key={task.id} className={task.done ? "item done" : "item"}>
-            <span>{task.title}</span>
-          </li>
+          <TaskItem
+            key={task.id}
+            task={task}
+            onToggle={handleToggle}
+            onDelete={handleDelete}
+          /> //imported from src/components/TaskItem.tsx
         ))}
       </ul>
     </main>
