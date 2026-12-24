@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Task } from "./types";
 import { TaskItem } from "./components/TaskItem";
+import { TaskForm } from "./components/TaskForm";
 
 import "./App.css";
 
@@ -44,17 +45,7 @@ function App() {
     <main className="page">
       <h1>Task Tracker</h1>
       <p>Total tasks: {daftarTugas.length}</p>
-      <form className="form" onSubmit={handleAdd}>
-        <input
-          className="input"
-          value={input}
-          onChange={(e) => setInput(e.target.value)} //input is controlled
-          placeholder="New task…"
-        />
-        <button className="btn" type="submit">
-          Add
-        </button>
-      </form>
+      <TaskForm input={input} onInputChange={setInput} onAdd={handleAdd} />
 
       <ul className="list">
         {daftarTugas.map((task) => (
